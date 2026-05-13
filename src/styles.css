@@ -1,0 +1,144 @@
+/* You can add global styles to this file, and also import other style files */
+
+/* Override Bootstrap CSS variables for navbar and sidebar - PRIORITY OVERRIDES */
+:root {
+  --bs-header-bg: #964dd6 !important;
+  --bs-sidebar-bg: #7a3b9f !important;
+  --bs-sidebar-dark-bg: #5a2d7f !important;
+}
+
+[data-bs-theme=light] {
+  --bs-header-bg: #964dd6 !important;
+  --bs-sidebar-bg: #7a3b9f !important;
+  --bs-sidebar-dark-bg: #5a2d7f !important;
+}
+
+[data-topbar=dark] {
+  --bs-header-bg: #964dd6 !important;
+  --bs-header-item-color: #ffffff !important;
+}
+
+[data-sidebar=dark] {
+  --bs-sidebar-dark-bg: #5a2d7f !important;
+}
+
+/* Direct color overrides */
+.navbar-brand-box {
+  background-color: #7a3b9f !important;
+  background: #7a3b9f !important;
+}
+
+.vertical-menu {
+  background: #7a3b9f !important;
+}
+
+#page-topbar {
+  background-color: #964dd6 !important;
+}
+
+body[data-sidebar=dark] .navbar-brand-box {
+  background: #5a2d7f !important;
+}
+
+body[data-sidebar=dark] .vertical-menu {
+  background: #5a2d7f !important;
+}
+
+/* Base state */
+.btn-custom-color {
+  background-color:#964dd6; /* Your custom color */
+  border-color: #50b948;
+  color: #fff; /* Text color */
+  width: 150px;
+}
+
+/* Hover, Focus, and Active states */
+.btn-custom-color:hover,
+.btn-custom-color:focus,
+.btn-custom-color:active,
+.btn-custom-color.active {
+  background-color: #33912c; /* A slightly darker shade for interaction */
+  border-color: #33912c;
+  color: #fff;
+}
+
+.btn-custom-color:disabled
+{ background-color: #c68a28; /* A slightly darker shade for interaction */
+  border-color: #33912c;
+  color: #fff;
+
+}
+
+.myClass {
+    float:none;
+    display:inline-block;
+    vertical-align:middle;
+    margin-right:-4px;
+}
+
+.greenText{
+  color: #e7e2ec;
+}
+
+/* In your-component.component.scss */
+/* This is a common approach for MDC-based fields */
+.my-custom-height .mat-mdc-text-field-wrapper {
+  height: 35px !important; /* Set uniform field height */
+  display: flex;
+  align-items: center;
+}
+
+.my-custom-height .mat-mdc-form-field-flex {
+  height: 35px !important;
+  display: flex;
+  align-items: center;
+}
+
+.my-custom-height .mat-mdc-form-field-infix {
+  display: flex;
+  align-items: center;
+  padding: 0 0.5rem !important; /* Keep control content centered without shifting placeholder */
+}
+
+.my-custom-height .mat-mdc-text-field-input {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.my-custom-height .mat-mdc-text-field-suffix,
+.my-custom-height .mat-mdc-text-field-prefix {
+  align-self: center;
+}
+
+.my-custom-height .mat-mdc-select-value {
+  display: flex;
+  align-items: center;
+  min-height: 35px;
+}
+
+/* Navbar background color with custom primary color #964DD6 */
+.navbar {
+  background-color: #964dd6 !important;
+}
+
+#page-topbar {
+  background-color: #964dd6 !important;
+  border-bottom: 1px solid #7a3b9f;
+}
+
+.navbar-brand-box {
+  background-color: #7a3b9f !important;
+  border-right-color: #7a3b9f !important;
+}
+
+/* Navbar header styling */
+.navbar-header {
+  background-color: #964dd6 !important;
+}
+
+/* Header item text color for contrast */
+.header-item {
+  color: #ffffff !important;
+}
+
+ 

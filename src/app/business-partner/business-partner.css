@@ -1,0 +1,189 @@
+::ng-deep .mat-form-field-appearance-outline .mat-form-field-outline {
+  background-color: white;
+  border-radius: 5px;
+}
+
+.matlable,
+.p-field label {
+  color: #161616;
+  font-weight: 350;
+  font-size: 1.05rem;
+  text-align: left;
+}
+div.p-field {
+  display: contents;
+}
+.accordion-button .accordion-icons {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  height: 20px;
+  border-top-left-radius: 15px;
+  border-top-right-radius: 15px;
+}
+
+.accordion-button,
+.accordion-button.collapsed {
+  /* background-color:  #a47dab !important; */
+
+  background: linear-gradient(
+    to right,
+    #6b21a8,
+    /* purple */ #3b82f6,
+    /* blue */ #0ea5e9 /* cyan/teal */
+  );
+  color: #fff;
+  color: #fff;
+  border-top-left-radius: 10px !important;
+  border-top-right-radius: 10px !important;
+  height: 35px !important;
+  border: none;
+}
+.select {
+  font-size: 14px !important;
+}
+
+::ng-deep .my-custom-height .mat-mdc-form-field-infix {
+  padding-left: 0.07rem !important;
+}
+
+::ng-deep .my-custom-height .mat-mdc-text-field-wrapper {
+  padding-left: 0.07rem !important;
+}
+
+::ng-deep .my-custom-height input.mat-mdc-input-element {
+  padding-left: 0.07rem !important;
+}
+.select option {
+  font-size: 5pt !important;
+}
+
+.accordion-button .h5 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0;
+}
+
+.accordion-button.collapsed .fa-plus {
+  display: inline;
+}
+
+.accordion-button.collapsed .fa-minus {
+  display: none;
+}
+
+.accordion-button:not(.collapsed) .fa-plus {
+  display: none;
+}
+
+.accordion-button:not(.collapsed) .fa-minus {
+  display: inline;
+}
+
+.accordion-button::after {
+  display: none;
+}
+
+.accordion-body .row {
+  margin-top: 0.35rem;
+  margin-bottom: 0.35rem;
+}
+
+.document-validity-row,
+.bank-details-row {
+  margin-top: 0.15rem;
+  margin-bottom: 0.15rem;
+}
+
+.accordion-body .row.mt-4 {
+  margin-top: 0;
+}
+
+.accordion-header {
+  background-color: #eeeaef;
+}
+
+.custom-table {
+  border-collapse: collapse;
+  border-spacing: 0;
+  width: 100%;
+  background-color: #f8f1f6;
+  border-top-left-radius: 15px;
+  border-top-right-radius: 15px;
+}
+
+.custom-table th,
+.custom-table td {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/*Table Header*/
+.custom-table th {
+  background-color: #b28bc5;
+  color: rgb(240, 225, 225);
+  font-weight: 400;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  padding: 0.25rem 0.9rem;
+  text-align: left;
+  height: 15px !important;
+}
+
+.custom-table td {
+  padding: 0.1rem 0.1rem;
+  vertical-align: middle;
+  background-color: #f8f1f6;
+}
+
+.custom-table td .mat-form-field {
+  margin-bottom: 0;
+  min-height: 32px;
+}
+
+.custom-table td .mat-form-field .mat-form-field-flex {
+  min-height: 32px;
+  padding: 0;
+}
+
+.custom-table td .mat-form-field .mat-form-field-infix {
+  padding: 0 0m;
+}
+
+.custom-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.custom-table .action-cell {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.15rem 0.15rem;
+}
+
+.custom-table .action-cell button,
+.custom-table .action-cell .action-btn {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 35px;
+  min-width: 40px;
+  min-height: 35px;
+  line-height: 1;
+  padding: 0;
+}
+
+/* Custom CSS */
+.btn-purple {
+  background-color: #b28bc5; /* Bootstrap's default purple variable */
+  border-color: #b28bc5;
+  color: #fff;
+}
+
+.btn-purple:hover {
+  background-color: #59359a;
+  border-color: #59359a;
+  color: #fff;
+}

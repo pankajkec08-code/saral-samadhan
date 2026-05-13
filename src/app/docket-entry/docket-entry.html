@@ -1,0 +1,612 @@
+<form [formGroup]="docketEntryFG">
+  <div class="container w-100">
+    <div class="card w-100">
+      <div class="accordion accordion-flush" id="accordionFlushExample">
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button
+              class="accordion-button collapsed"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#flush-collapseOne"
+              aria-expanded="true"
+              aria-controls="flush-collapseOne"
+            >
+              <span class="h5 greenText">EWB Details</span>
+            </button>
+          </h2>
+          <div id="flush-collapseOne" class="accordion-collapse collapse show">
+            <div class="accordion-body">
+              <div [formGroup]="ewbFormGroup">
+                <mat-card class="mt-3">
+                  <mat-card-content>
+                    <div>
+                      E-Way Bill Available:
+                      <mat-radio-group formControlName="ewbAvailable" class="ml-3">
+                        <mat-radio-button value="Yes" class="mr-3">Yes</mat-radio-button>
+                        <mat-radio-button value="No">No</mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+                    <div class="table-responsive">
+                      <table mat-table [dataSource]="dataSource" class="w-100 custom-table">
+                        <ng-container matColumnDef="EWBNo">
+                          <th mat-header-cell *matHeaderCellDef>EWB No</th>
+                          <td
+                            mat-cell
+                            *matCellDef="let element; let i = index"
+                            [formGroup]="element"
+                          >
+                            <mat-form-field appearance="outline" class="compact-field">
+                              <input
+                                matInput
+                                oninput="this.value = this.value.toUpperCase()"
+                                formControlName="ewbNo"
+                              />
+                            </mat-form-field>
+                          </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="EWBDate">
+                          <th mat-header-cell *matHeaderCellDef>EWB Date</th>
+                          <td
+                            mat-cell
+                            *matCellDef="let element; let i = index"
+                            [formGroup]="element"
+                          >
+                            <mat-form-field appearance="outline" class="compact-field">
+                              <input
+                                matInput
+                                [matDatepicker]="txtEWBDate"
+                                placeholder="dd-Mon-yyyy"
+                                formControlName="ewbDate"
+                              />
+                              <mat-datepicker-toggle
+                                matIconSuffix
+                                [for]="txtEWBDate"
+                              ></mat-datepicker-toggle>
+                              <mat-datepicker #txtEWBDate></mat-datepicker>
+                            </mat-form-field>
+                          </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="EWBValidUpto">
+                          <th mat-header-cell *matHeaderCellDef>Valid Upto</th>
+                          <td
+                            mat-cell
+                            *matCellDef="let element; let i = index"
+                            [formGroup]="element"
+                          >
+                            <mat-form-field appearance="outline" class="compact-field">
+                              <input
+                                matInput
+                                [matDatepicker]="txtValidUpto"
+                                placeholder="dd-Mon-yyyy"
+                                formControlName="ewbValidUpto"
+                              />
+                              <mat-datepicker-toggle
+                                matIconSuffix
+                                [for]="txtValidUpto"
+                              ></mat-datepicker-toggle>
+                              <mat-datepicker #txtValidUpto></mat-datepicker>
+                            </mat-form-field>
+                          </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="InvoiceNo">
+                          <th mat-header-cell *matHeaderCellDef>Invoice No</th>
+                          <td
+                            mat-cell
+                            *matCellDef="let element; let i = index"
+                            [formGroup]="element"
+                          >
+                            <mat-form-field appearance="outline" class="compact-field">
+                              <input matInput formControlName="invoiceNumber" />
+                            </mat-form-field>
+                          </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="InvoiceDate">
+                          <th mat-header-cell *matHeaderCellDef>Invoice Date</th>
+                          <td
+                            mat-cell
+                            *matCellDef="let element; let i = index"
+                            [formGroup]="element"
+                          >
+                            <mat-form-field appearance="outline" class="compact-field">
+                              <input
+                                matInput
+                                [matDatepicker]="txtInvValid"
+                                placeholder="dd-Mon-yyyy"
+                                formControlName="invoiceDate"
+                              />
+                              <mat-datepicker-toggle
+                                matIconSuffix
+                                [for]="txtInvValid"
+                              ></mat-datepicker-toggle>
+                              <mat-datepicker #txtInvValid></mat-datepicker>
+                            </mat-form-field>
+                          </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="actions">
+                          <th mat-header-cell *matHeaderCellDef>Action</th>
+                          <td mat-cell *matCellDef="let element; let i = index">
+                            <button
+                              mat-icon-button
+                              color="warn"
+                              (click)="removeRow(i)"
+                              type="button"
+                            >
+                              <mat-icon>delete</mat-icon>
+                            </button>
+                          </td>
+                        </ng-container>
+
+                        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+                      </table>
+                    </div>
+
+                    <mat-card-footer>
+                      <div class="mb-2">
+                        <button
+                          mat-stroked-button
+                          class="btn btn-primary"
+                          (click)="addRow()"
+                          [disabled]="!isAddRowEnabled"
+                        >
+                          Add Row
+                        </button>
+                      </div>
+                    </mat-card-footer>
+                  </mat-card-content>
+                </mat-card>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button
+              class="accordion-button collapsed"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#flush-collapseTwo"
+              aria-expanded="true"
+              aria-controls="flush-collapseTwo"
+            >
+              <span class="h5 greenText">Docket Details</span>
+            </button>
+          </h2>
+          <div id="flush-collapseTwo" class="accordion-collapse collapse show">
+            <div class="accordion-body">
+              <div class="row">
+                <div class="col-sm-12 col-lg-3">
+                  <div class="p-field">
+                    <label for="ddlDealWith">Docket No</label>
+                    <mat-form-field
+                      floatLabel="always"
+                      appearance="outline"
+                      class="w-100 my-custom-height mat-form-field"
+                    >
+                      <input id="txtIDNo" matInput required />
+                    </mat-form-field>
+                  </div>
+                </div>
+                <div class="col-sm-12 col-lg-3">
+                  <div class="p-field">
+                    <label for="txtRegistrationNo">Docket Date</label>
+                    <mat-form-field
+                      floatLabel="always"
+                      appearance="outline"
+                      class="w-100 my-custom-height mat-form-field"
+                    >
+                      <input id="txtIDNo" matInput required />
+                    </mat-form-field>
+                  </div>
+                </div>
+                <div class="col-sm-12 col-lg-3">
+                  <div class="p-field">
+                    <label for="ddlDealWith">From Location</label>
+                    <mat-form-field
+                      floatLabel="always"
+                      appearance="outline"
+                      class="w-100 my-custom-height mat-form-field"
+                    >
+                      <input id="txtIDNo" matInput required />
+                    </mat-form-field>
+                  </div>
+                </div>
+                <div class="col-sm-12 col-lg-3">
+                  <div class="p-field">
+                    <label for="txtRegistrationNo">To Location</label>
+                    <mat-form-field
+                      floatLabel="always"
+                      appearance="outline"
+                      class="w-100 my-custom-height mat-form-field"
+                    >
+                      <input id="txtIDNo" matInput required />
+                    </mat-form-field>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-sm-12 col-lg-3">
+                  <div class="p-field">
+                    <label for="ddlDealWith">Consignor</label>
+                    <mat-form-field
+                      floatLabel="always"
+                      appearance="outline"
+                      class="w-100 my-custom-height mat-form-field"
+                    >
+                      <input id="txtIDNo" matInput required />
+                    </mat-form-field>
+                  </div>
+                </div>
+                <div class="col-sm-12 col-lg-3">
+                  <div class="p-field">
+                    <label for="txtRegistrationNo">Consignee</label>
+                    <mat-form-field
+                      floatLabel="always"
+                      appearance="outline"
+                      class="w-100 my-custom-height mat-form-field"
+                    >
+                      <input id="txtIDNo" matInput required />
+                    </mat-form-field>
+                  </div>
+                </div>
+                <div class="col-sm-12 col-lg-3">
+                  <div class="p-field">
+                    <label for="ddlDealWith">Actual Weight</label>
+                    <mat-form-field
+                      floatLabel="always"
+                      appearance="outline"
+                      class="w-100 my-custom-height mat-form-field"
+                    >
+                      <input id="txtIDNo" type="number" matInput required />
+                    </mat-form-field>
+                  </div>
+                </div>
+                <div class="col-sm-12 col-lg-3">
+                  <div class="p-field">
+                    <label for="txtRegistrationNo">Charge Weight </label>
+                    <mat-form-field
+                      floatLabel="always"
+                      appearance="outline"
+                      class="w-100 my-custom-height mat-form-field"
+                    >
+                      <input id="txtIDNo" type="number" matInput required />
+                    </mat-form-field>
+                  </div>
+                </div>
+              </div>
+              <!--3rd row -->
+              <div class="row">
+                <div class="col-sm-12 col-lg-3">
+                  <div class="p-field">
+                    <label for="ddlDealWith">No of CB</label>
+                    <mat-form-field
+                      floatLabel="always"
+                      appearance="outline"
+                      class="w-100 my-custom-height mat-form-field"
+                    >
+                      <input id="txtIDNo" type="number" matInput required />
+                    </mat-form-field>
+                  </div>
+                </div>
+                <div class="col-sm-12 col-lg-3">
+                  <div class="p-field">
+                    <label for="txtRegistrationNo">No of W. Crate</label>
+                    <mat-form-field
+                      floatLabel="always"
+                      appearance="outline"
+                      class="w-100 my-custom-height mat-form-field"
+                    >
+                      <input id="txtIDNo" type="number" matInput required />
+                    </mat-form-field>
+                  </div>
+                </div>
+                <div class="col-sm-12 col-lg-3">
+                  <div class="p-field">
+                    <label for="ddlDealWith">No of W. CBox</label>
+                    <mat-form-field
+                      floatLabel="always"
+                      appearance="outline"
+                      class="w-100 my-custom-height mat-form-field"
+                    >
+                      <input id="txtIDNo" type="number" matInput required />
+                    </mat-form-field>
+                  </div>
+                </div>
+                <div class="col-sm-12 col-lg-3">
+                  <div class="p-field">
+                    <label for="txtRegistrationNo">No of Loose</label>
+                    <mat-form-field
+                      floatLabel="always"
+                      appearance="outline"
+                      class="w-100 my-custom-height mat-form-field"
+                    >
+                      <input id="txtIDNo" type="number" matInput required />
+                    </mat-form-field>
+                  </div>
+                </div>
+              </div>
+              <!--3rd row end-->
+              <!--4th row -->
+              <div class="row">
+                <div class="col-sm-12 col-lg-3">
+                  <div class="p-field">
+                    <label for="ddlDealWith">No of Others</label>
+                    <mat-form-field
+                      floatLabel="always"
+                      appearance="outline"
+                      class="w-100 my-custom-height mat-form-field"
+                    >
+                      <input id="txtIDNo" type="number" matInput required />
+                    </mat-form-field>
+                  </div>
+                </div>
+                <div class="col-sm-12 col-lg-3">
+                  <div class="p-field">
+                    <label for="txtRegistrationNo">Total Packages</label>
+                    <mat-form-field
+                      floatLabel="always"
+                      appearance="outline"
+                      class="w-100 my-custom-height mat-form-field"
+                    >
+                      <input id="txtIDNo" type="number" matInput required />
+                    </mat-form-field>
+                  </div>
+                </div>
+                <div class="col-sm-12 col-lg-3">
+                  <div class="p-field">
+                    <label for="ddlDealWith">Rate</label>
+                    <mat-form-field
+                      floatLabel="always"
+                      appearance="outline"
+                      class="w-100 my-custom-height mat-form-field"
+                    >
+                      <input id="txtIDNo" type="number" matInput required />
+                    </mat-form-field>
+                  </div>
+                </div>
+                <div class="col-sm-12 col-lg-3">
+                  <div class="p-field">
+                    <label for="txtRegistrationNo">Total Amount</label>
+                    <mat-form-field
+                      floatLabel="always"
+                      appearance="outline"
+                      class="w-100 my-custom-height mat-form-field"
+                    >
+                      <input id="txtIDNo" type="number" matInput required />
+                    </mat-form-field>
+                  </div>
+                </div>
+              </div>
+              <!--4th row end-->
+
+              <!--5th row -->
+              <div class="row">
+                <div class="col-sm-12 col-lg-3">
+                  <div class="p-field">
+                    <label for="ddlDealWith">PO Number</label>
+                    <mat-form-field
+                      floatLabel="always"
+                      appearance="outline"
+                      class="w-100 my-custom-height mat-form-field"
+                    >
+                      <input id="txtIDNo" type="number" matInput required />
+                    </mat-form-field>
+                  </div>
+                </div>
+                <div class="col-sm-12 col-lg-3">
+                  <div class="p-field">
+                    <label for="txtRegistrationNo">PO Date </label>
+                    <mat-form-field
+                      floatLabel="always"
+                      appearance="outline"
+                      class="w-100 my-custom-height mat-form-field"
+                    >
+                      <input id="txtIDNo" type="number" matInput required />
+                    </mat-form-field>
+                  </div>
+                </div>
+                <div class="col-sm-12 col-lg-3">&nbsp;</div>
+                <div class="col-sm-12 col-lg-3">&nbsp;</div>
+              </div>
+              <!--5th row end-->
+
+              <!--6th row -->
+              <div class="row">
+                <div class="col-sm-12 col-lg-4">
+                  <div class="p-field">
+                    <label for="ddlDealWith">Invoice No</label>
+                    <mat-form-field
+                      floatLabel="always"
+                      appearance="outline"
+                      class="w-100 my-custom-height mat-form-field"
+                    >
+                      <input id="txtIDNo" type="number" matInput required />
+                    </mat-form-field>
+                  </div>
+                </div>
+                <div class="col-sm-12 col-lg-4">
+                  <div class="p-field">
+                    <label for="txtRegistrationNo">Invoice Date</label>
+                    <mat-form-field
+                      floatLabel="always"
+                      appearance="outline"
+                      class="w-100 my-custom-height mat-form-field"
+                    >
+                      <input id="txtIDNo" type="number" matInput required />
+                    </mat-form-field>
+                  </div>
+                </div>
+                <div class="col-sm-12 col-lg-4">
+                  <div class="p-field">
+                    <label for="ddlDealWith">Invoice Value</label>
+                    <mat-form-field
+                      floatLabel="always"
+                      appearance="outline"
+                      class="w-100 my-custom-height mat-form-field"
+                    >
+                      <input id="txtIDNo" type="number" matInput required />
+                    </mat-form-field>
+                  </div>
+                </div>
+              </div>
+              <!--6th row end-->
+
+              <!--7th row -->
+              <div class="row">
+                <div class="col-sm-12 col-lg-4">
+                  <div class="p-field">
+                    <label for="ddlDealWith">Goods Group</label>
+                    <mat-form-field
+                      floatLabel="always"
+                      appearance="outline"
+                      class="w-100 my-custom-height mat-form-field"
+                    >
+                      <mat-select placeholder="Select">
+                        <mat-option [value]="">Value</mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                  </div>
+                </div>
+                <div class="col-sm-12 col-lg-4">
+                  <div class="p-field">
+                    <label for="txtRegistrationNo">Goods Sub Group</label>
+                    <mat-form-field
+                      floatLabel="always"
+                      appearance="outline"
+                      class="w-100 my-custom-height mat-form-field"
+                    >
+                      <mat-select placeholder="Select">
+                        <mat-option [value]="">Value</mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                  </div>
+                </div>
+                <div class="col-sm-12 col-lg-4">
+                  <div class="p-field">
+                    <label for="ddlDealWith">Goods Description</label>
+                    <mat-form-field
+                      floatLabel="always"
+                      appearance="outline"
+                      class="w-100 my-custom-height mat-form-field"
+                    >
+                      <input id="txtIDNo" matInput required />
+                    </mat-form-field>
+                  </div>
+                </div>
+              </div>
+              <!--6th row end-->
+
+              <!--8th row -->
+              <div class="row">
+                <div class="col-sm-12 col-lg-12">
+                  <div class="p-field">
+                    <label for="ddlDealWith">Goods Group</label>
+                    <mat-form-field
+                      floatLabel="always"
+                      appearance="outline"
+                      class="w-100 my-custom-height mat-form-field"
+                    >
+                      <textarea matInput rows="3"></textarea>
+                    </mat-form-field>
+                  </div>
+                </div>
+              </div>
+              <!--8th row end-->
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button
+              class="accordion-button collapsed"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#flush-collapseThree"
+              aria-expanded="true"
+              aria-controls="flush-collapseThree"
+            >
+              <span class="h5 greenText">Charges Details</span>
+            </button>
+          </h2>
+          <div id="flush-collapseThree" class="accordion-collapse collapse show">
+            <div class="accordion-body">
+              <mat-card class="mt-3">
+                <mat-card-content>
+                  <div class="table-responsive">
+                    <table mat-table [dataSource]="chargeCodeDataSource" class="w-100 custom-table">
+                      <ng-container matColumnDef="ChargeCode">
+                        <th mat-header-cell *matHeaderCellDef>Charge Code</th>
+                        <td mat-cell *matCellDef="let element; let i = index" [formGroup]="element">
+                          <mat-form-field appearance="outline" class="compact-field">
+                            <input
+                              matInput
+                              oninput="this.value = this.value.toUpperCase()"
+                              formControlName="chargeCode"
+                            />
+                          </mat-form-field>
+                        </td>
+                      </ng-container>
+                      <ng-container matColumnDef="ChargeAmount">
+                        <th mat-header-cell *matHeaderCellDef>Amount</th>
+                        <td mat-cell *matCellDef="let element; let i = index" [formGroup]="element">
+                          <mat-form-field appearance="outline" class="compact-field">
+                            <input matInput placeholder="Amount" formControlName="chargeAmount" />
+                          </mat-form-field>
+                        </td>
+                      </ng-container>
+
+                      <ng-container matColumnDef="ChargeCodeActions">
+                        <th mat-header-cell *matHeaderCellDef>Action</th>
+                        <td mat-cell *matCellDef="let element; let i = index">
+                          <button
+                            mat-icon-button
+                            color="warn"
+                            (click)="removeChargeCodeRow(i)"
+                            type="button"
+                          >
+                            <mat-icon>delete</mat-icon>
+                          </button>
+                        </td>
+                      </ng-container>
+
+                      <tr mat-header-row *matHeaderRowDef="chargeCodeDisplayedColumns"></tr>
+                      <tr mat-row *matRowDef="let row; columns: chargeCodeDisplayedColumns"></tr>
+                    </table>
+                  </div>
+
+                  <mat-card-footer>
+                    <div class="mb-2">
+                      <button
+                        mat-stroked-button
+                        class="btn btn-primary"
+                        (click)="addChargeCodeRow()"
+                      >
+                        Add Row
+                      </button>
+                    </div>
+                  </mat-card-footer>
+                </mat-card-content>
+              </mat-card>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row justify-content-center align-items-center">
+        <div class="col-sm-4"></div>
+        <div class="col-sm-4 d-flex justify-content-center">
+          <button type="button" class="btn btn-custom-color" (click)="SaveData()">Save</button>
+        </div>
+        <div class="col-sm-4"></div>
+      </div>
+    </div>
+  </div>
+</form>

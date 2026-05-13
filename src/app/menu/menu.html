@@ -1,0 +1,92 @@
+<nav class="sidebar-nav" [class.collapsed]="collapsed">
+  <ul>
+    <li class="nav-group">
+      <button type="button" class="nav-group-button" (click)="toggleHome()">
+        <!-- <span class="nav-icon">🏠</span> -->
+        <span style="font-size: 1.5rem">
+          <span style="color: Mediumslateblue">
+            <i class="fa-duotone fa-solid fa-house"></i>
+          </span>
+        </span>
+
+        <span class="nav-text">Home</span>
+        <span class="nav-expand">{{ homeOpen ? '▾' : '▸' }}</span>
+      </button>
+      <ul class="submenu" [class.open]="homeOpen">
+        <li>
+          <a
+            routerLink="/home"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            (click)="onMenuItemClick()"
+          >
+            <span class="nav-emoji">🏠</span>
+            Dashboard
+          </a>
+        </li>
+      </ul>
+    </li>
+    <li class="nav-group">
+      <button type="button" class="nav-group-button" (click)="toggleMaster()">
+        <img src="icons/master-data.png" style="height: 30px; width: 30px" />
+        <span class="nav-text">Master</span>
+        <span class="nav-expand">{{ masterOpen ? '▾' : '▸' }}</span>
+      </button>
+      <ul class="submenu" [class.open]="masterOpen">
+        <li>
+          <a
+            routerLink="/vehiclemaster"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            (click)="onMenuItemClick()"
+          >
+            <span class="nav-emoji">🚚</span>
+            Vehicle Master
+          </a>
+        </li>
+        <li>
+          <a
+            routerLink="/business-partner"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            (click)="onMenuItemClick()"
+          >
+            <span class="nav-emoji">🤝</span>
+            Business Partner
+          </a>
+        </li>
+        <li>
+          <a
+            routerLink="/locationmaster"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            (click)="onMenuItemClick()"
+          >
+            <span class="nav-emoji">📍</span>
+            Location Master
+          </a>
+        </li>
+      </ul>
+    </li>
+    <li class="nav-group">
+      <button type="button" class="nav-group-button" (click)="toggleTransaction()">
+        <span class="nav-icon">🧾</span>
+        <span class="nav-text">Transaction</span>
+        <span class="nav-expand">{{ transactionOpen ? '▾' : '▸' }}</span>
+      </button>
+      <ul class="submenu" [class.open]="transactionOpen">
+        <li>
+          <a
+            routerLink="/docketentry"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            (click)="onMenuItemClick()"
+          >
+            <span class="nav-emoji">🧾</span>
+            Docket Entry
+          </a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</nav>

@@ -1,0 +1,77 @@
+<div class="bg-image-container">
+  <div class="d-flex">
+    <div class="ms-auto mt-4 me-4">
+      <button
+        type="button"
+        class="btn btn-primary"
+        data-bs-toggle="modal"
+        data-bs-target="#exampleModal"
+      >
+        Click here to Login
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div
+    class="modal fade"
+    id="exampleModal"
+    tabindex="-1"
+    role="dialog"
+    aria-labelledby="exampleModalLabel"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title gothic-text" id="exampleModalLabel" #exampleModalLabel>
+            Saral Samadhan
+          </h5>
+          <!-- <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button> -->
+        </div>
+        <div class="modal-body">
+          <div class="row mt-4">
+            <div class="col">
+              <div class="form-floating">
+                <input
+                  type="email"
+                  value="PANKAJ"
+                  class="form-control"
+                  id="floatingEmail"
+                  placeholder="name@example.com"
+                  #uname
+                />
+                <label for="floatingEmail">Email address</label>
+              </div>
+            </div>
+          </div>
+          <div class="row mt-4">
+            <div class="col">
+              <div class="form-floating">
+                <input
+                  type="password"
+                  class="form-control"
+                  id="txtPassword"
+                  placeholder="***************"
+                  value="PANKAJ"
+                  #pass
+                />
+                <label for="txtPassword">Password</label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button #closebutton type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            Close
+          </button>
+          <button type="button" class="btn btn-primary" (click)="loginUser(uname, pass)">
+            Login
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

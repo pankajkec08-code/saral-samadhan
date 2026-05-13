@@ -1,0 +1,638 @@
+<form [formGroup]="bpFg">
+  <div class="container w-100">
+    <div class="card w-100" style="background-color: #ffe6ff; border: 0">
+      <div class="accordion accordion-flush" id="accordionFlushExample">
+        <!-- <mat-card>
+          <mat-card-content> -->
+        <div class="accordion-item mt-3" style="background-color: #f8f1f6; border-radius: 20px">
+          <h2 class="accordion-header" style="height: 20px">
+            <button
+              class="accordion-button"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#flush-collapseOne"
+              aria-expanded="true"
+              aria-controls="flush-collapseOne"
+            >
+              <i class="fa-solid fa-pen-to-square greenText"></i>
+              <span class="h5 greenText">Basic Information</span>
+              <span class="accordion-icons">
+                <i class="fa-solid fa-plus"></i>
+                <i class="fa-solid fa-minus"></i>
+              </span>
+            </button>
+          </h2>
+          <div id="flush-collapseOne" class="accordion-collapse collapse show">
+            <div class="accordion-body">
+              <div class="row">
+                <div class="col-sm-12 col-lg-2">
+                  <mat-form-field
+                    floatLabel="always"
+                    appearance="outline"
+                    class="w-100 my-custom-height mat-form-field"
+                  >
+                    <mat-label class="matlable">Business Partner Type</mat-label>
+
+                    <mat-select formControlName="bpType" placeholder="Select" class="select">
+                      @for (BpType of BpTypeList; track BpType) {
+                        <mat-option [value]="BpType.id" class="select">{{
+                          BpType.value
+                        }}</mat-option>
+                      }
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+                <div class="col-sm-12 col-lg-2">
+                  <mat-form-field
+                    floatLabel="always"
+                    appearance="outline"
+                    class="w-100 my-custom-height mat-form-field"
+                  >
+                    <mat-label class="matlable">PAN No</mat-label>
+                    <input matInput formControlName="pANNumber" required />
+                  </mat-form-field>
+                </div>
+                <div class="col-sm-12 col-lg-4">
+                  <mat-form-field
+                    floatLabel="always"
+                    appearance="outline"
+                    class="w-100 my-custom-height mat-form-field"
+                  >
+                    <mat-label class="matlable">PAN Name</mat-label>
+                    <input id="txtpANName" matInput formControlName="pANName" required />
+                  </mat-form-field>
+                </div>
+                <div class="col-sm-12 col-lg-2">
+                  <div class="p-field">
+                    <mat-form-field
+                      floatLabel="always"
+                      appearance="outline"
+                      class="w-100 my-custom-height mat-form-field"
+                    >
+                      <mat-label class="matlable">Registration No</mat-label>
+                      <input
+                        id="txtRegistrationNo"
+                        matInput
+                        formControlName="RegistrationNumber"
+                        required
+                      />
+                    </mat-form-field>
+                  </div>
+                </div>
+                <div class="col-sm-12 col-lg-2">
+                  <div class="p-field">
+                    <mat-form-field
+                      floatLabel="always"
+                      appearance="outline"
+                      class="w-100 my-custom-height mat-form-field"
+                    >
+                      <mat-label class="matlable">TAN No</mat-label>
+                      <input id="txtTANNo" matInput formControlName="TANNumber" required />
+                    </mat-form-field>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-sm-12 col-lg-4">
+                  <mat-form-field
+                    floatLabel="always"
+                    appearance="outline"
+                    class="w-100 my-custom-height mat-form-field"
+                  >
+                    <mat-label class="matlable">Business Partner Name</mat-label>
+                    <input id="txtbpName" matInput formControlName="bpName" required />
+                  </mat-form-field>
+                </div>
+
+                <div class="col-sm-12 col-lg-2">
+                  <mat-form-field
+                    floatLabel="always"
+                    appearance="outline"
+                    class="w-100 my-custom-height mat-form-field"
+                  >
+                    <mat-label class="matlable">Company Type</mat-label>
+                    <mat-select formControlName="companyType" placeholder="Select">
+                      @for (company of companyTypeList; track company) {
+                        <mat-option [value]="company.id">{{ company.value }}</mat-option>
+                      }
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+
+                <div class="col-sm-12 col-lg-2">
+                  <div class="p-field">
+                    <mat-form-field
+                      floatLabel="always"
+                      appearance="outline"
+                      class="w-100 my-custom-height mat-form-field"
+                    >
+                      <mat-label class="matlable">Deals With</mat-label>
+                      <mat-select formControlName="DealsWith" placeholder="Select">
+                        @for (dealWithType of dealWithTypeList; track dealWithType) {
+                          <mat-option [value]="dealWithType.id">{{
+                            dealWithType.value
+                          }}</mat-option>
+                        }
+                      </mat-select>
+                    </mat-form-field>
+                  </div>
+                </div>
+                <div class="col-sm-12 col-lg-2">
+                  <div class="p-field">
+                    <mat-form-field
+                      floatLabel="always"
+                      appearance="outline"
+                      class="w-100 my-custom-height mat-form-field"
+                    >
+                      <mat-label class="matlable">Service Type</mat-label>
+                      <mat-select formControlName="ServiceType" placeholder="Select">
+                        @for (serviceType of serviceTypeList; track serviceType) {
+                          <mat-option [value]="serviceType.id">{{ serviceType.value }}</mat-option>
+                        }
+                      </mat-select>
+                    </mat-form-field>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- </mat-card-content
+          >
+        </mat-card> -->
+
+        <!--Identification (KYC)  -->
+        <!-- <mat-card class="mt-1">
+          <mat-card-content> -->
+        <div class="accordion-item mt-3" style="background-color: #f8f1f6; border-radius: 20px">
+          <h2 class="accordion-header">
+            <button
+              class="accordion-button"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#flush-collapseTwo"
+              aria-expanded="true"
+              aria-controls="flush-collapseTwo"
+            >
+              <i class="fas fa-id-card greenText"></i>&nbsp;&nbsp;
+              <span class="h5 greenText">Identification (KYC)</span>
+              <span class="accordion-icons">
+                <i class="fa-solid fa-plus"></i>
+                <i class="fa-solid fa-minus"></i>
+              </span>
+            </button>
+          </h2>
+          <div id="flush-collapseTwo" class="accordion-collapse collapse show">
+            <div class="accordion-body" formArrayName="identityRows">
+              <mat-card class="mt-1">
+                <mat-card-content>
+                  <div class="table-responsive">
+                    <table mat-table [dataSource]="identityDataSource" class="w-100 custom-table">
+                      <ng-container matColumnDef="SrNo">
+                        <th mat-header-cell *matHeaderCellDef>Sr No</th>
+                        <td mat-cell *matCellDef="let element; let i = index">
+                          {{ i + 1 }}
+                        </td>
+                      </ng-container>
+
+                      <ng-container matColumnDef="IDType">
+                        <th mat-header-cell *matHeaderCellDef>ID Type</th>
+                        <td mat-cell *matCellDef="let element; let i = index" [formGroup]="element">
+                          <mat-form-field
+                            floatLabel="always"
+                            appearance="outline"
+                            class="w-100 my-custom-height mat-form-field"
+                          >
+                            <mat-select formControlName="identityType" placeholder="Select">
+                              @for (idType of iDTypeList; track idType) {
+                                <mat-option [value]="idType.id">{{ idType.value }}</mat-option>
+                              }
+                            </mat-select>
+                          </mat-form-field>
+                        </td>
+                      </ng-container>
+                      <ng-container matColumnDef="IDNumber">
+                        <th mat-header-cell *matHeaderCellDef>ID Number</th>
+                        <td mat-cell *matCellDef="let element; let i = index" [formGroup]="element">
+                          <mat-form-field
+                            floatLabel="always"
+                            appearance="outline"
+                            class="w-100 my-custom-height mat-form-field"
+                          >
+                            <input
+                              id="txtIDNo"
+                              matInput
+                              formControlName="identityNumber"
+                              required
+                            />
+                          </mat-form-field>
+                        </td>
+                      </ng-container>
+
+                      <ng-container matColumnDef="actions">
+                        <th mat-header-cell *matHeaderCellDef>Action</th>
+                        <td mat-cell *matCellDef="let element; let i = index" class="action-cell">
+                          <button
+                            mat-icon-button
+                            class="action-btn"
+                            color="warn"
+                            (click)="removeIdentityRow(i)"
+                            type="button"
+                            [disabled]="identityRows.length <= minIdentityRows"
+                          >
+                            <mat-icon>delete</mat-icon>
+                          </button>
+                        </td>
+                      </ng-container>
+
+                      <tr mat-header-row *matHeaderRowDef="identityDisplayedColumns"></tr>
+                      <tr mat-row *matRowDef="let row; columns: identityDisplayedColumns"></tr>
+                    </table>
+                  </div>
+
+                  <mat-card-footer>
+                    <div class="mb-2">
+                      <button
+                        mat-stroked-button
+                        class="btn btn-purple"
+                        (click)="addIdentityRow()"
+                        [disabled]="identityRows.length >= maxIdentityRows"
+                        ||
+                        !canAddIdentityRow()
+                      >
+                        Add Row
+                      </button>
+                    </div>
+                  </mat-card-footer>
+                </mat-card-content>
+              </mat-card>
+            </div>
+          </div>
+        </div>
+        <!-- </mat-card-content></mat-card > -->
+
+        <!-- <mat-card class="mt-1">
+          <mat-card-content> -->
+        <!--Document Validity-->
+        <div class="accordion-item mt-3" style="background-color: #f8f1f6; border-radius: 20px">
+          <h2 class="accordion-header">
+            <button
+              class="accordion-button"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#flush-collapseThree"
+              aria-expanded="true"
+              aria-controls="flush-collapseThree"
+            >
+              <i class="fa-duotone fa-solid fa-file"></i>&nbsp;&nbsp;
+              <span class="h5 greenText">Document Validity</span>
+              <span class="accordion-icons">
+                <i class="fa-solid fa-plus"></i>
+                <i class="fa-solid fa-minus"></i>
+              </span>
+            </button>
+          </h2>
+          <div id="flush-collapseThree" class="accordion-collapse collapse show">
+            <div class="accordion-body" formArrayName="documentValidityRows">
+              <mat-card class="mt-1">
+                <mat-card-content>
+                  <div class="table-responsive">
+                    <table class="table custom-table w-100">
+                      <thead>
+                        <tr>
+                          <th>Sr No</th>
+                          <th>Doc Type</th>
+                          <th>Valid From</th>
+                          <th>Valid To</th>
+                          <th>Action</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr
+                          *ngFor="let row of documentValidityRows.controls; let i = index"
+                          [formGroupName]="i"
+                        >
+                          <td>{{ i + 1 }}</td>
+                          <td>
+                            <mat-form-field
+                              floatLabel="always"
+                              appearance="outline"
+                              class="w-100 my-custom-height mat-form-field"
+                            >
+                              <mat-select formControlName="documentType" placeholder="Select">
+                                @for (docType of docTypeList; track docType) {
+                                  <mat-option [value]="docType.id">{{ docType.value }}</mat-option>
+                                }
+                              </mat-select>
+                            </mat-form-field>
+                          </td>
+                          <td>
+                            <mat-form-field
+                              floatLabel="always"
+                              appearance="outline"
+                              class="w-100 my-custom-height mat-form-field"
+                            >
+                              <input
+                                matInput
+                                formControlName="validFrom"
+                                placeholder="{{ commonConstants.SSS_DateFormate }}"
+                                [matDatepicker]="validFromPicker"
+                              />
+                              <mat-datepicker-toggle
+                                matIconSuffix
+                                [for]="validFromPicker"
+                              ></mat-datepicker-toggle>
+                              <mat-datepicker #validFromPicker></mat-datepicker>
+                            </mat-form-field>
+                          </td>
+                          <td>
+                            <mat-form-field
+                              floatLabel="always"
+                              appearance="outline"
+                              class="w-100 my-custom-height mat-form-field"
+                            >
+                              <input
+                                matInput
+                                formControlName="validTo"
+                                placeholder="{{ commonConstants.SSS_DateFormate }}"
+                                [matDatepicker]="validToPicker"
+                              />
+                              <mat-datepicker-toggle
+                                matIconSuffix
+                                [for]="validToPicker"
+                              ></mat-datepicker-toggle>
+                              <mat-datepicker #validToPicker></mat-datepicker>
+                            </mat-form-field>
+                          </td>
+                          <td class="text-center action-cell">
+                            <button
+                              mat-icon-button
+                              class="action-btn"
+                              color="warn"
+                              type="button"
+                              (click)="removeDocumentValidityRow(i)"
+                              [disabled]="documentValidityRows.length <= minDocumentValidityRows"
+                            >
+                              <mat-icon>delete</mat-icon>
+                            </button>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <mat-card-footer>
+                    <div class="mb-2">
+                      <button
+                        mat-stroked-button
+                        class="btn btn-purple"
+                        type="button"
+                        (click)="addDocumentValidityRow()"
+                        [disabled]="
+                          documentValidityRows.length >= maxDocumentValidityRows ||
+                          !canAddDocumentValidityRow()
+                        "
+                      >
+                        Add Row
+                      </button>
+                    </div>
+                  </mat-card-footer>
+                </mat-card-content></mat-card
+              >
+            </div>
+          </div>
+        </div>
+        <!-- </mat-card-content></mat-card
+        > -->
+
+        <!--Bank Details-->
+        <!-- <mat-card class="mt-1">
+          <mat-card-content> -->
+        <div class="accordion-item mt-3" style="background-color: #f8f1f6; border-radius: 20px">
+          <h2 class="accordion-header">
+            <button
+              class="accordion-button"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#flush-collapseFour"
+              aria-expanded="true"
+              aria-controls="flush-collapseFour"
+            >
+              <i class="fa fa-bank greenText"></i>&nbsp;&nbsp;
+              <span class="h5 greenText">Bank Details</span>
+              <span class="accordion-icons">
+                <i class="fa-solid fa-plus"></i>
+                <i class="fa-solid fa-minus"></i>
+              </span>
+            </button>
+          </h2>
+          <div id="flush-collapseFour" class="accordion-collapse collapse show">
+            <div class="accordion-body" formArrayName="bankDetailsRows">
+              <mat-card class="mt-1">
+                <mat-card-content>
+                  <div class="table-responsive">
+                    <table class="table custom-table w-100">
+                      <thead>
+                        <tr>
+                          <th>Sr No</th>
+                          <th>Bank Name</th>
+                          <th>Account Holder Name</th>
+                          <th>Account Number</th>
+                          <th>IFSC Code</th>
+                          <th>Action</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr
+                          *ngFor="let row of bankDetailsRows.controls; let i = index"
+                          [formGroupName]="i"
+                        >
+                          <td>{{ i + 1 }}</td>
+                          <td>
+                            <mat-form-field
+                              floatLabel="always"
+                              appearance="outline"
+                              class="w-100 my-custom-height mat-form-field"
+                            >
+                              <mat-select formControlName="bankName" placeholder="Select">
+                                @for (bankname of BankNameList; track bankname) {
+                                  <mat-option [value]="bankname.id">{{
+                                    bankname.value
+                                  }}</mat-option>
+                                }
+                              </mat-select>
+                            </mat-form-field>
+                          </td>
+                          <td>
+                            <mat-form-field
+                              floatLabel="always"
+                              appearance="outline"
+                              class="w-100 my-custom-height mat-form-field"
+                            >
+                              <input matInput formControlName="accountHolderName" required />
+                            </mat-form-field>
+                          </td>
+                          <td>
+                            <mat-form-field
+                              floatLabel="always"
+                              appearance="outline"
+                              class="w-100 my-custom-height mat-form-field"
+                            >
+                              <input
+                                type="number"
+                                matInput
+                                formControlName="accountNumber"
+                                required
+                              />
+                            </mat-form-field>
+                          </td>
+                          <td>
+                            <mat-form-field
+                              floatLabel="always"
+                              appearance="outline"
+                              class="w-100 my-custom-height mat-form-field"
+                            >
+                              <input matInput formControlName="ifscCode" required />
+                            </mat-form-field>
+                          </td>
+                          <td class="text-center action-cell">
+                            <button
+                              mat-icon-button
+                              class="action-btn"
+                              color="warn"
+                              type="button"
+                              (click)="removeBankDetailsRow(i)"
+                              [disabled]="bankDetailsRows.length <= minBankDetailsRows"
+                            >
+                              <mat-icon>delete</mat-icon>
+                            </button>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <mat-card-footer>
+                    <div class="mb-2">
+                      <button
+                        mat-stroked-button
+                        class="btn btn-purple"
+                        type="button"
+                        (click)="addBankDetailsRow()"
+                        [disabled]="
+                          bankDetailsRows.length >= maxBankDetailsRows || !canAddBankDetailsRow()
+                        "
+                      >
+                        Add Row
+                      </button>
+                    </div>
+                  </mat-card-footer>
+                </mat-card-content></mat-card
+              >
+            </div>
+          </div>
+        </div>
+        <!-- </mat-card-content></mat-card
+        > -->
+
+        <!--Other Details-->
+        <!-- <mat-card class="mt-1">
+          <mat-card-content> -->
+        <div class="accordion-item mt-3" style="background-color: #f8f1f6; border-radius: 20px">
+          <h2 class="accordion-header">
+            <button
+              class="accordion-button"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#flush-collapseFive"
+              aria-expanded="true"
+              aria-controls="flush-collapseFive"
+            >
+              <span class="h5 greenText">Other Details</span>
+              <span class="accordion-icons">
+                <i class="fa-solid fa-plus"></i>
+                <i class="fa-solid fa-minus"></i>
+              </span>
+            </button>
+          </h2>
+          <div id="flush-collapseFive" class="accordion-collapse collapse show">
+            <div class="accordion-body">
+              <div class="row">
+                <div class="col-sm-12 col-lg-3">
+                  <div class="p-field">
+                    <label for="txtDoc3ValidTo">Credit Days</label>
+                    <mat-form-field
+                      floatLabel="always"
+                      appearance="outline"
+                      class="w-100 my-custom-height mat-form-field"
+                    >
+                      <input
+                        id="txtCreditDays"
+                        type="number"
+                        matInput
+                        formControlName="creditDays"
+                        required
+                      />
+                    </mat-form-field>
+                  </div>
+                </div>
+
+                <div class="col-sm-12 col-lg-3">
+                  <div class="p-field">
+                    <label for="ddlDealWith">Status</label>
+                    <mat-form-field
+                      floatLabel="always"
+                      appearance="outline"
+                      class="w-100 my-custom-height mat-form-field"
+                    >
+                      <mat-select placeholder="Select" formControlName="status">
+                        <mat-option [value]="1">Active</mat-option>
+                        <mat-option [value]="0">Closed</mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                  </div>
+                </div>
+                <div class="col-sm-12 col-lg-3">
+                  <div class="p-field">
+                    <label for="txtCloseDate">Close Date</label>
+                    <mat-form-field
+                      floatLabel="always"
+                      appearance="outline"
+                      class="w-100 my-custom-height mat-form-field"
+                    >
+                      <input
+                        matInput
+                        formControlName="closeDate"
+                        placeholder="{{ commonConstants.SSS_DateFormate }}"
+                        [matDatepicker]="txtCloseDate"
+                      />
+
+                      <mat-datepicker-toggle
+                        matIconSuffix
+                        [for]="txtCloseDate"
+                      ></mat-datepicker-toggle>
+                      <mat-datepicker #txtCloseDate></mat-datepicker>
+                    </mat-form-field>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- </mat-card-content
+        ></mat-card> -->
+      </div>
+
+      <div class="row justify-content-center align-items-center">
+        <div class="col-sm-4"></div>
+        <div class="col-sm-4 d-flex justify-content-center">
+          <button type="button" class="btn btn-custom-color" (click)="saveBusinessPartner()">
+            Save
+          </button>
+        </div>
+        <div class="col-sm-4"></div>
+      </div>
+    </div>
+  </div>
+</form>

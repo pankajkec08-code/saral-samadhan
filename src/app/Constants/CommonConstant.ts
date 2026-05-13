@@ -1,0 +1,1 @@
+export const CommonConstants = { SSS_DateFormate: "dd-Mon-yyyy" }

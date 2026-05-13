@@ -1,0 +1,77 @@
+.sidebar-nav ul,
+.sidebar-nav li,
+.submenu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-group-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border: none;
+  background: rgba(255, 255, 255, 0.05); 
+  
+    color: #ffffff;
+  border-radius:( 0.75rem, 0.75rem, 15px, 0)   ;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.nav-group-button:hover {
+   background: rgba(12, 205, 215, 0.16);
+  transform: translateX(2px);
+}
+
+.submenu {
+  list-style: none;
+  margin: 0.5rem 0 0 0.75rem;
+  padding: 0 0 0 0.75rem;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.25s ease;
+}
+
+.submenu.open {
+  max-height: 400px;
+}
+
+.submenu li {
+ margin-left: 20px;
+   
+}
+
+.submenu a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.25rem;
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.04);
+  text-decoration: none;
+  border-radius: 0.65rem;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.submenu a:hover {
+  background: rgba(12, 205, 215, 0.16);
+  transform: translateX(2px);
+}
+
+.submenu a.active {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.nav-emoji {
+  width: 28px;
+  min-width: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

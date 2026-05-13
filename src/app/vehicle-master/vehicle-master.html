@@ -1,0 +1,202 @@
+<form [formGroup]="vehicleMasterFG">
+  <div class="container w-100">
+    <div class="card w-100">
+      <div class="accordion accordion-flush" id="accordionFlushExample">
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button
+              class="accordion-button collapsed"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#flush-collapseOne"
+              aria-expanded="true"
+              aria-controls="flush-collapseOne"
+            >
+              <span class="h5 greenText">Ownership Information</span>
+            </button>
+          </h2>
+          <div id="flush-collapseOne" class="accordion-collapse collapse show">
+            <div class="accordion-body">
+              <div class="row">
+                <div class="col-sm-12 col-lg-2">
+                  <mat-form-field
+                    floatLabel="always"
+                    appearance="outline"
+                    class="w-100 my-custom-height mat-form-field"
+                  >
+                    <mat-label class="matlable">Ownership</mat-label>
+                    <mat-select>
+                      @for (ownship of ownershipType; track ownershipType) {
+                        <mat-option [value]="ownship.value">{{ ownship.text }}</mat-option>
+                      }
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+
+                <div class="col-sm-12 col-lg-2">
+                  <mat-form-field
+                    floatLabel="always"
+                    appearance="outline"
+                    class="w-100 my-custom-height mat-form-field"
+                  >
+                    <mat-label class="matlable">Loction</mat-label>
+                    <mat-select>
+                      @for (location of locationList; track location) {
+                        <mat-option [value]="location.id">{{ location.value }}</mat-option>
+                      }
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button
+              class="accordion-button collapsed"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#flush-collapseTwo"
+              aria-expanded="true"
+              aria-controls="flush-collapseTwo"
+            >
+              <span class="h5 greenText">Vehicle Information</span>
+            </button>
+          </h2>
+          <div id="flush-collapseTwo" class="accordion-collapse collapse show">
+            <div class="accordion-body">
+              <div class="row">
+                <div class="col-sm-12 col-lg-2">
+                  <mat-form-field
+                    floatLabel="always"
+                    appearance="outline"
+                    class="w-100 my-custom-height mat-form-field"
+                  >
+                    <mat-label class="matlable">Regis Number</mat-label>
+                    <input
+                      matInput
+                      formControlName="regisNumber"
+                      oninput="this.value = this.value.toUpperCase()"
+                      required
+                    />
+                  </mat-form-field>
+                </div>
+                <div class="col-sm-12 col-lg-2">
+                  <mat-form-field
+                    floatLabel="always"
+                    appearance="outline"
+                    class="w-100 my-custom-height mat-form-field"
+                  >
+                    <mat-label class="matlable">Chassis Number</mat-label>
+                    <input
+                      matInput
+                      formControlName="chassisNumber"
+                      oninput="this.value = this.value.toUpperCase()"
+                      required
+                    />
+                  </mat-form-field>
+                </div>
+                <div class="col-sm-12 col-lg-2">
+                  <mat-form-field
+                    floatLabel="always"
+                    appearance="outline"
+                    class="w-100 my-custom-height mat-form-field"
+                  >
+                    <mat-label class="matlable">Chassis Number</mat-label>
+                    <input
+                      matInput
+                      formControlName="chassisNumber"
+                      oninput="this.value = this.value.toUpperCase()"
+                      required
+                    />
+                  </mat-form-field>
+                </div>
+                <div class="col-sm-12 col-lg-2">
+                  <mat-form-field
+                    floatLabel="always"
+                    appearance="outline"
+                    class="w-100 my-custom-height mat-form-field"
+                  >
+                    <mat-label class="matlable">Chassis Number</mat-label>
+                    <input
+                      matInput
+                      formControlName="chassisNumber"
+                      oninput="this.value = this.value.toUpperCase()"
+                      required
+                    />
+                  </mat-form-field>
+                </div>
+                <div class="col-sm-12 col-lg-2">
+                  <mat-form-field
+                    floatLabel="always"
+                    appearance="outline"
+                    class="w-100 my-custom-height mat-form-field center-text"
+                  >
+                    <mat-label class="matlable">Engine Number</mat-label>
+                    <input
+                      matInput
+                      formControlName="engineNumber"
+                      oninput="this.value = this.value.toUpperCase()"
+                      required
+                    />
+                  </mat-form-field>
+                </div>
+                <div class="col-sm-12 col-lg-2">
+                  <mat-form-field
+                    floatLabel="always"
+                    appearance="outline"
+                    class="w-100 my-custom-height mat-form-field center-text"
+                  >
+                    <mat-label class="matlable">Registration Date</mat-label>
+                    <input
+                      matInput
+                      [matDatepicker]="picker"
+                      placeholder="MM/DD/YYYY"
+                      formControlName="regisDate"
+                      required
+                    />
+                    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                    <mat-datepicker #picker></mat-datepicker>
+                  </mat-form-field>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button
+              class="accordion-button collapsed"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#flush-collapseThree"
+              aria-expanded="true"
+              aria-controls="flush-collapseThree"
+            >
+              <span class="h5 greenText">Additional Information</span>
+            </button>
+          </h2>
+          <div id="flush-collapseThree" class="accordion-collapse collapse show">
+            <div class="accordion-body">Additional Info will be here</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row justify-content-center align-items-center">
+        <div class="col-sm-4"></div>
+        <div class="col-sm-4 d-flex justify-content-center">
+          <button
+            type="button"
+            class="btn btn-custom-color"
+            [disabled]="!vehicleMasterFG.valid"
+            (click)="saveVehicleMaster()"
+          >
+            Save
+          </button>
+        </div>
+        <div class="col-sm-4"></div>
+      </div>
+    </div>
+  </div>
+</form>

@@ -1,0 +1,43 @@
+<div class="app-shell">
+  <div class="sidebar" *ngIf="showNavbar && sidebarVisible">
+    <div class="sidebar-brand">
+      <div class="brand-icon">SS</div>
+      <div class="brand-copy">
+        <div class="brand-name">Saral Samadhan</div>
+        <div class="brand-tagline">Smart Transport ERP</div>
+      </div>
+      <button
+        type="button"
+        class="sidebar-toggle sidebar-hide-button sidebar-hide-top"
+        (click)="toggleSidebar()"
+      >
+        <span>&#10094;</span>
+      </button>
+    </div>
+    <app-menu (menuItemClicked)="hideSidebar()"></app-menu>
+    <div class="sidebar-footer"></div>
+  </div>
+
+  <div class="content-area" [class.full-width]="!sidebarVisible">
+    <div class="topbar" *ngIf="showNavbar">
+      <button
+        type="button"
+        class="sidebar-toggle show-menu-button"
+        *ngIf="!sidebarVisible"
+        (click)="toggleSidebar()"
+      >
+        <span>&#9776;</span>
+      </button>
+      <div class="title-wrap" *ngIf="showHeader">
+        <div class="page-title">
+          <span class="title-text">{{ message }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="main-content">
+      <router-outlet></router-outlet>
+      <ng-toast></ng-toast>
+    </div>
+  </div>
+</div>
